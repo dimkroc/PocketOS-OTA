@@ -1,0 +1,13 @@
+name: Stable approval canary
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  approval:
+    if: github.ref == 'refs/heads/release/stable'
+    runs-on: ubuntu-latest
+    environment: stable-release
+    timeout-minutes: 2
+    steps:
+      - name: Record approval
+        run: echo "Stable approval gate reached; no signing or publishing performed."
